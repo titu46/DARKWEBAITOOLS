@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Web AI Tools — Alee GFX</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #cc0000;
+    --red-bright: #ff2222;
+    --red-glow: rgba(204,0,0,0.35);
+    --white: #ffffff;
+    --off-white: #e8e0d0;
+    --dark: #0a0000;
+    --darker: #050000;
+    --grid: rgba(180,0,0,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--darker);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO NAV ─── */
+  .site-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 40px;
+    background: linear-gradient(to bottom, rgba(5,0,0,0.9), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-brand {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px; font-weight: 700; letter-spacing: 3px;
+    color: var(--red-bright); text-transform: uppercase;
+  }
+  .nav-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 2px; color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+
+  /* ─── SLIDES WRAPPER ─── */
+  .carousel-track {
+    width: 100%;
+  }
+
+  /* ─── SHARED SLIDE STYLES ─── */
+  .slide {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  /* grid bg */
+  .slide::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* vignette */
+  .slide::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(5,0,0,0.85) 100%);
+    pointer-events: none;
+  }
+
+  .slide-inner {
+    position: relative; z-index: 2;
+    width: 100%; max-width: 900px;
+    padding: 100px 40px 60px;
+    text-align: center;
+  }
+
+  /* ─── SLIDE 1 — COVER ─── */
+  .slide-1 { background: var(--dark); }
+  .s1-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; letter-spacing: 5px; color: rgba(255,255,255,0.45);
+    text-transform: uppercase; margin-bottom: 24px;
+    animation: fadeDown 1s ease both;
+  }
+  .s1-tag-line {
+    display: inline-block;
+    border: 1px solid rgba(204,0,0,0.5);
+    border-radius: 40px;
+    padding: 8px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; letter-spacing: 4px; color: var(--white);
+    text-transform: uppercase; margin-bottom: 20px;
+    animation: fadeDown 1s 0.1s ease both;
+  }
+  .s1-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; letter-spacing: 3px; color: var(--red-bright);
+    text-transform: uppercase; margin-bottom: 10px;
+    animation: fadeDown 1s 0.15s ease both;
+  }
+  .s1-hero-word {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(68px, 14vw, 140px);
+    font-weight: 900; line-height: 0.88;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .s1-hero-word .w-dark { color: var(--white); }
+  .s1-hero-word .w-red  { color: var(--red); }
+  .s1-orb {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff 0%, #cc0000 30%, #550000 65%, #1a0000 100%);
+    opacity: 0.15;
+    animation: orb-pulse 4s ease-in-out infinite;
+    pointer-events: none; z-index: 1;
+  }
+  .s1-tagline-body {
+    margin-top: 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic; font-size: 17px; color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .s1-tagline-body strong { color: rgba(255,255,255,0.85); font-style: normal; }
+  .s1-swipe {
+    margin-top: 50px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 3px; color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.7s ease both;
+  }
+  .s1-swipe-arrow {
+    width: 36px; height: 1px; background: rgba(255,255,255,0.25);
+    position: relative; animation: arrow-bounce 1.5s ease-in-out infinite;
+  }
+  .s1-swipe-arrow::after {
+    content: ''; position: absolute; right: 0; top: -4px;
+    border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+    border-left: 6px solid rgba(255,255,255,0.25);
+  }
+  .s1-handle {
+    position: absolute; bottom: 28px; left: 40px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 2px; color: rgba(255,255,255,0.3);
+    z-index: 3;
+  }
+
+  /* ─── TOOL SLIDES (2,3,4) ─── */
+  .slide-tool { background: #080000; }
+
+  .tool-number {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px; letter-spacing: 5px; color: var(--red);
+    text-transform: uppercase; margin-bottom: 32px;
+    opacity: 0; transform: translateY(-20px);
+    transition: all 0.7s ease;
+  }
+  .tool-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 6px; color: rgba(255,255,255,0.3);
+    text-transform: uppercase; margin-bottom: 14px;
+    opacity: 0; transform: translateY(-10px);
+    transition: all 0.7s 0.1s ease;
+  }
+  .tool-name {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(44px, 9vw, 90px);
+    font-weight: 900; line-height: 1; text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0; transform: scale(0.92);
+    transition: all 0.8s 0.15s ease;
+  }
+  .tool-name .t-white { color: var(--white); }
+  .tool-name .t-red   { color: var(--red); }
+  .tool-name .t-dim   { color: rgba(255,255,255,0.15); }
+
+  .tool-divider {
+    width: 60px; height: 2px; background: var(--red);
+    margin: 24px auto;
+    opacity: 0; transform: scaleX(0);
+    transition: all 0.6s 0.35s ease;
+  }
+  .tool-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic; font-size: clamp(18px, 3vw, 24px);
+    color: rgba(255,255,255,0.5); letter-spacing: 1px;
+    margin-bottom: 32px;
+    opacity: 0; transform: translateY(10px);
+    transition: all 0.7s 0.45s ease;
+  }
+  .tool-desc {
+    font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.45);
+    max-width: 580px; margin: 0 auto 36px;
+    opacity: 0; transform: translateY(10px);
+    transition: all 0.7s 0.55s ease;
+  }
+  .tool-tags {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin-bottom: 20px;
+    opacity: 0; transform: translateY(10px);
+    transition: all 0.7s 0.65s ease;
+  }
+  .tool-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 16px; border: 1px solid rgba(204,0,0,0.35);
+    color: rgba(255,255,255,0.4); border-radius: 2px;
+  }
+  .tool-tag.danger { border-color: rgba(204,0,0,0.7); color: var(--red-bright); }
+
+  .tool-threat-bar {
+    margin: 28px auto 0;
+    max-width: 340px;
+    opacity: 0; transform: translateY(8px);
+    transition: all 0.7s 0.75s ease;
+  }
+  .threat-label {
+    display: flex; justify-content: space-between;
+    font-family: 'Orbitron', monospace; font-size: 10px; letter-spacing: 2px;
+    color: rgba(255,255,255,0.3); text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .threat-track {
+    height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px;
+    overflow: hidden;
+  }
+  .threat-fill {
+    height: 100%; background: linear-gradient(90deg, #880000, #ff2222);
+    border-radius: 2px; width: 0;
+    transition: width 1.2s 1s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* visible state */
+  .slide-tool.in-view .tool-number,
+  .slide-tool.in-view .tool-label,
+  .slide-tool.in-view .tool-name,
+  .slide-tool.in-view .tool-divider,
+  .slide-tool.in-view .tool-tagline,
+  .slide-tool.in-view .tool-desc,
+  .slide-tool.in-view .tool-tags,
+  .slide-tool.in-view .tool-threat-bar { opacity: 1; transform: none; }
+  .slide-tool.in-view .threat-fill { width: var(--threat-pct); }
+
+  /* ─── SLIDE 5 — OUTRO ─── */
+  .slide-5 { background: #050000; }
+  .outro-eyebrow {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px; letter-spacing: 6px; color: var(--red);
+    text-transform: uppercase; margin-bottom: 24px;
+    animation: fadeDown 1s ease both;
+  }
+  .outro-heading {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 900; line-height: 1.1; text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeUp 1s 0.1s ease both;
+  }
+  .outro-heading em { color: var(--red); font-style: normal; }
+  .outro-body {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic; font-size: 18px;
+    color: rgba(255,255,255,0.45); line-height: 1.7;
+    max-width: 520px; margin: 0 auto 44px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .outro-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: 'Orbitron', monospace; font-size: 12px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--white);
+    border: 1px solid rgba(204,0,0,0.6); padding: 14px 36px;
+    cursor: default;
+    animation: fadeUp 1s 0.35s ease both;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .outro-cta:hover { border-color: var(--red); background: rgba(204,0,0,0.08); }
+  .outro-follow {
+    margin-top: 52px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 3px; color: rgba(255,255,255,0.25);
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .outro-handle { color: rgba(255,255,255,0.55); }
+
+  /* ─── AMBIENT ORBS ─── */
+  .orb {
+    position: absolute; border-radius: 50%;
+    pointer-events: none; z-index: 1;
+  }
+  .orb-tl {
+    width: 300px; height: 300px;
+    top: -80px; left: -80px;
+    background: radial-gradient(circle, rgba(180,0,0,0.25) 0%, transparent 70%);
+    animation: orb-float 8s ease-in-out infinite;
+  }
+  .orb-br {
+    width: 240px; height: 240px;
+    bottom: -60px; right: -60px;
+    background: radial-gradient(circle, rgba(150,0,0,0.2) 0%, transparent 70%);
+    animation: orb-float 10s 2s ease-in-out infinite reverse;
+  }
+
+  /* ─── SLIDE COUNTER ─── */
+  .slide-counter {
+    position: fixed; right: 28px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px; z-index: 50;
+  }
+  .counter-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .counter-dot.active {
+    background: var(--red);
+    box-shadow: 0 0 8px var(--red-glow);
+    transform: scale(1.4);
+  }
+
+  /* ─── SCANLINE OVERLAY ─── */
+  .scanlines {
+    position: fixed; inset: 0; z-index: 200;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.03) 3px,
+      rgba(0,0,0,0.03) 4px
+    );
+  }
+
+  /* ─── KEYFRAMES ─── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes orb-pulse {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.12; }
+    50%       { transform: translate(-50%,-50%) scale(1.18); opacity: 0.22; }
+  }
+  @keyframes orb-float {
+    0%, 100% { transform: translate(0,0); }
+    50%       { transform: translate(20px,-20px); }
+  }
+  @keyframes arrow-bounce {
+    0%, 100% { transform: translateX(0); }
+    50%       { transform: translateX(8px); }
+  }
+  @keyframes glitch-h {
+    0%,90%,100% { clip-path: none; transform: none; }
+    92% { clip-path: inset(20% 0 60% 0); transform: translateX(-4px); }
+    94% { clip-path: inset(60% 0 10% 0); transform: translateX(4px); }
+    96% { clip-path: none; transform: none; }
+  }
+
+  /* ─── GLITCH ─── */
+  .glitch { position: relative; display: inline-block; }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute; inset: 0;
+    color: inherit;
+    font-family: inherit; font-size: inherit; font-weight: inherit;
+    pointer-events: none;
+  }
+  .glitch::before {
+    color: #ff2222; clip-path: inset(30% 0 50% 0);
+    animation: glitch-h 6s 2s infinite;
+  }
+  .glitch::after {
+    color: #ffffff; clip-path: inset(60% 0 10% 0);
+    animation: glitch-h 6s 3s infinite;
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar {
+    position: fixed; bottom: 0; left: 0;
+    height: 2px; background: var(--red);
+    z-index: 200; transition: width 0.3s ease;
+    box-shadow: 0 0 8px rgba(204,0,0,0.6);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .site-nav { padding: 14px 20px; }
+    .slide-inner { padding: 80px 20px 50px; }
+    .slide-counter { display: none; }
+  }
+
+  /* ─── SIDE LOGO MOTION DECOR ─── */
+  .global-logo {
+    position: fixed;
+    top: 50%;
+    width: 460px;
+    max-width: 42vw;
+    opacity: 0.32;
+    z-index: 1;
+    pointer-events: none;
+    filter: url(#motionBlurH) drop-shadow(0 0 40px rgba(204,0,0,0.45));
+    mix-blend-mode: screen;
+    animation: logo-drift 7s ease-in-out infinite;
+  }
+  .global-logo.left {
+    left: -150px;
+    transform: translateY(-50%) rotate(-6deg);
+  }
+  .global-logo.right {
+    right: -150px;
+    transform: translateY(-50%) scaleX(-1) rotate(-6deg);
+    animation-delay: 1.2s;
+  }
+  @keyframes logo-drift {
+    0%, 100% { opacity: 0.22; }
+    50%       { opacity: 0.4; }
+  }
+  @media (max-width: 700px) {
+    .global-logo { width: 300px; opacity: 0.22; }
+    .global-logo.left { left: -120px; }
+    .global-logo.right { right: -120px; }
+  }
+
+  /* ─── PHOTOSHOP GUIDE SECTION ─── */
+  .ps-guide {
+    background: #030000;
+    padding: 80px 40px;
+    border-top: 1px solid rgba(204,0,0,0.2);
+  }
+  .ps-guide-inner { max-width: 900px; margin: 0 auto; }
+  .ps-section-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px; letter-spacing: 6px; color: var(--red);
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .ps-heading {
+    font-family: 'Orbitron', monospace;
+    font-size: 28px; font-weight: 900; text-transform: uppercase;
+    margin-bottom: 48px; color: var(--white);
+  }
+  .ps-heading span { color: var(--red); }
+  .ps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .ps-card {
+    border: 1px solid rgba(204,0,0,0.18);
+    padding: 28px 24px;
+    position: relative;
+    background: rgba(20,0,0,0.4);
+  }
+  .ps-card-num {
+    font-family: 'Orbitron', monospace; font-size: 11px; letter-spacing: 3px;
+    color: rgba(204,0,0,0.5); text-transform: uppercase; margin-bottom: 14px;
+  }
+  .ps-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--white); margin-bottom: 16px;
+  }
+  .ps-card-content {
+    font-size: 13px; line-height: 1.9; color: rgba(255,255,255,0.45);
+  }
+  .ps-card-content b { color: rgba(255,255,255,0.75); font-weight: 500; }
+  .ps-card-content code {
+    font-family: monospace; font-size: 12px;
+    background: rgba(204,0,0,0.12); color: var(--red-bright);
+    padding: 1px 6px; border-radius: 2px;
+  }
+  .ps-spec {
+    margin-top: 48px; padding: 28px 24px;
+    border: 1px solid rgba(204,0,0,0.18);
+    background: rgba(20,0,0,0.4);
+  }
+  .ps-spec-title {
+    font-family: 'Orbitron', monospace; font-size: 12px; letter-spacing: 4px;
+    color: var(--red); text-transform: uppercase; margin-bottom: 20px;
+  }
+  .ps-spec-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .ps-spec-item { }
+  .ps-spec-key {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.25); margin-bottom: 4px;
+  }
+  .ps-spec-val {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 17px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ─── CONNECT / FOLLOW SECTION ─── */
+  .connect-section {
+    background: #050000;
+    border-top: 1px solid rgba(204,0,0,0.2);
+    padding: 80px 40px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .connect-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 2; }
+  .connect-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px; letter-spacing: 6px; color: var(--red);
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .connect-heading {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 900; text-transform: uppercase;
+    color: var(--white); margin-bottom: 14px;
+  }
+  .connect-heading span { color: var(--red); }
+  .connect-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic; font-size: 16px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 44px;
+  }
+  .connect-buttons {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+  }
+  .connect-btn {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--white); text-decoration: none;
+    border: 1px solid rgba(204,0,0,0.5);
+    padding: 16px 30px;
+    border-radius: 4px;
+    background: rgba(204,0,0,0.05);
+    transition: all 0.3s ease;
+    min-width: 200px; justify-content: center;
+  }
+  .connect-btn:hover {
+    border-color: var(--red-bright);
+    background: rgba(204,0,0,0.18);
+    box-shadow: 0 0 24px rgba(204,0,0,0.35);
+    transform: translateY(-3px);
+  }
+  .connect-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="motionBlurH" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14 2"/>
+    </filter>
+  </defs>
+</svg>
+
+<img src="logo.png" class="global-logo left" alt="">
+<img src="logo.png" class="global-logo right" alt="">
+
+<div class="scanlines"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="site-nav">
+  <div class="nav-brand">Alee GFX</div>
+  <div class="nav-tag">Dark Web Series</div>
+</nav>
+
+<div class="slide-counter" id="slideCounter">
+  <div class="counter-dot active" data-slide="0"></div>
+  <div class="counter-dot" data-slide="1"></div>
+  <div class="counter-dot" data-slide="2"></div>
+  <div class="counter-dot" data-slide="3"></div>
+  <div class="counter-dot" data-slide="4"></div>
+</div>
+
+<div class="carousel-track" id="track">
+
+  <!-- ═══ SLIDE 1 — COVER ═══ -->
+  <section class="slide slide-1" id="slide-0">
+    <div class="orb orb-tl"></div>
+    <div class="orb orb-br"></div>
+    <div class="s1-orb"></div>
+    <div class="slide-inner">
+      <p class="s1-tag-line">TOP 3 <span style="color:var(--red)">AI TOOLS</span> USED IN</p>
+      <div class="s1-hero-word">
+        <span class="w-dark glitch" data-text="DARK">DARK</span>
+        <span class="w-red"> WEB</span>
+      </div>
+      <div class="s1-tagline-body">
+        <em>"The AI The Internet Fears"</em><br>
+        <strong>Where Ethics Don't Exist</strong><br>
+        The tools hackers don't want you to know about.<br>
+        Welcome to the Dark Side of AI.
+      </div>
+      <div class="s1-swipe">
+        Scroll to explore <div class="s1-swipe-arrow"></div>
+      </div>
+    </div>
+    <div class="s1-handle">@Mazharali</div>
+  </section>
+
+  <!-- ═══ SLIDE 2 — WORMGPT ═══ -->
+  <section class="slide slide-tool" id="slide-1">
+    <div class="orb orb-tl"></div>
+    <div class="orb orb-br"></div>
+    <div class="slide-inner">
+      <p class="tool-number">Tool 01 / 03</p>
+      <p class="tool-label">Dark Web AI</p>
+      <h2 class="tool-name">
+        <span class="t-white">WORM</span><span class="t-red">GPT</span>
+      </h2>
+      <div class="tool-divider"></div>
+      <p class="tool-tagline">"ChatGPT's Evil Twin — No Rules, No Limits"</p>
+      <p class="tool-desc">
+        Built on the open-source GPTJ model and trained on malware datasets, WormGPT generates convincing phishing emails, malicious code, and BEC (Business Email Compromise) attacks — without any safety filters whatsoever.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag">Phishing Emails</span>
+        <span class="tool-tag">Malware Code</span>
+        <span class="tool-tag danger">No Safety Filters</span>
+        <span class="tool-tag">BEC Attacks</span>
+      </div>
+      <div class="tool-threat-bar">
+        <div class="threat-label">
+          <span>Threat Level</span>
+          <span>CRITICAL</span>
+        </div>
+        <div class="threat-track">
+          <div class="threat-fill" style="--threat-pct: 82%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SLIDE 3 — FRAUDGPT ═══ -->
+  <section class="slide slide-tool" id="slide-2">
+    <div class="orb orb-tl"></div>
+    <div class="orb orb-br"></div>
+    <div class="slide-inner">
+      <p class="tool-number">Tool 02 / 03</p>
+      <p class="tool-label">Dark Web AI</p>
+      <h2 class="tool-name">
+        <span class="t-red">FRAUD</span><span class="t-white">GPT</span>
+      </h2>
+      <div class="tool-divider"></div>
+      <p class="tool-tagline">"The Financial Crime Mastermind"</p>
+      <p class="tool-desc">
+        Sold as a subscription on Telegram and dark web forums for $200/month, FraudGPT specializes in crafting fake bank pages, cracking tools, and social engineering scripts designed to steal financial data at scale.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag danger">$200/month Subscription</span>
+        <span class="tool-tag">Fake Bank Pages</span>
+        <span class="tool-tag">Social Engineering</span>
+        <span class="tool-tag">Sold on Telegram</span>
+      </div>
+      <div class="tool-threat-bar">
+        <div class="threat-label">
+          <span>Threat Level</span>
+          <span>EXTREME</span>
+        </div>
+        <div class="threat-track">
+          <div class="threat-fill" style="--threat-pct: 91%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SLIDE 4 — DARKBERT ═══ -->
+  <section class="slide slide-tool" id="slide-3">
+    <div class="orb orb-tl"></div>
+    <div class="orb orb-br"></div>
+    <div class="slide-inner">
+      <p class="tool-number">Tool 03 / 03</p>
+      <p class="tool-label">Dark Web AI</p>
+      <h2 class="tool-name">
+        <span class="t-dim">DARK</span><span class="t-white">BERT</span>
+      </h2>
+      <div class="tool-divider"></div>
+      <p class="tool-tagline">"Trained on the Internet's Darkest Corners"</p>
+      <p class="tool-desc">
+        Unlike others, DarkBERT was actually trained by cybersecurity researchers — but on raw dark web data. It reads ransomware forums, hacker chats, and illegal marketplaces to understand threat actors better than any other model.
+      </p>
+      <div class="tool-tags">
+        <span class="tool-tag">Dark Web Trained</span>
+        <span class="tool-tag">Ransomware Intel</span>
+        <span class="tool-tag danger">Threat Intelligence</span>
+        <span class="tool-tag">Research Tool</span>
+      </div>
+      <div class="tool-threat-bar">
+        <div class="threat-label">
+          <span>Threat Level</span>
+          <span>HIGH</span>
+        </div>
+        <div class="threat-track">
+          <div class="threat-fill" style="--threat-pct: 67%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SLIDE 5 — OUTRO / CTA ═══ -->
+  <section class="slide slide-5" id="slide-4">
+    <div class="orb orb-tl"></div>
+    <div class="orb orb-br"></div>
+    <div class="slide-inner">
+      <p class="outro-eyebrow">— End of Series —</p>
+      <h2 class="outro-heading">
+        The Dark Side<br>of <em>AI</em> is Real
+      </h2>
+      <p class="outro-body">
+        These tools exist. Hackers use them daily.<br>
+        Your awareness is the first line of defense.<br>
+        <em>Stay curious. Stay safe.</em>
+      </p>
+      <div class="outro-cta">
+        Follow for more ↗
+      </div>
+      <p class="outro-follow">
+        Instagram: <span class="outro-handle">@gfxa.lee</span> &nbsp;·&nbsp; Fiverr: <span class="outro-handle">mazharalee106</span>
+      </p>
+    </div>
+  </section>
+
+</div><!-- /carousel-track -->
+
+<!-- ═══ DARK WEB INTEL BRIEFING ═══ -->
+<section class="ps-guide">
+  <div class="ps-guide-inner">
+    <p class="ps-section-label">Threat Intelligence</p>
+    <h2 class="ps-heading">More Dark Web <span>AI Arsenal</span></h2>
+    <div class="ps-grid">
+
+      <div class="ps-card">
+        <p class="ps-card-num">EMERGING THREAT</p>
+        <h3 class="ps-card-title">GhostGPT</h3>
+        <div class="ps-card-content">
+          Marketed directly through a Telegram bot, GhostGPT advertises itself as an <b>"uncensored AI"</b> with a strict no-log policy. Researchers have linked it to malware creation, phishing kit generation, and BEC scripting — all sold as an instant, anonymous chat service with no sign-up trail.
+        </div>
+      </div>
+
+      <div class="ps-card">
+        <p class="ps-card-num">EMERGING THREAT</p>
+        <h3 class="ps-card-title">Evil-GPT</h3>
+        <div class="ps-card-content">
+          A cheaper WormGPT clone that surfaced on cybercrime forums offering a <b>low-cost trial tier</b>. It lowers the entry barrier for low-skill attackers, packaging credential-stealer scripts and scam templates into a simple chatbot interface.
+        </div>
+      </div>
+
+      <div class="ps-card">
+        <p class="ps-card-num">EMERGING THREAT</p>
+        <h3 class="ps-card-title">Xanthorox AI</h3>
+        <div class="ps-card-content">
+          Promoted as a fully <b>self-hosted, offline model</b> — no API, no cloud trail. Its sellers claim multi-module support (text, voice, image) built specifically so law-enforcement takedowns of hosted services can't touch it.
+        </div>
+      </div>
+
+      <div class="ps-card">
+        <p class="ps-card-num">WHY IT MATTERS</p>
+        <h3 class="ps-card-title">The Business Model</h3>
+        <div class="ps-card-content">
+          These tools follow a <b>Crime-as-a-Service</b> pattern: jailbroken or custom-trained models, sold as monthly subscriptions on Telegram and dark web forums, with tiered pricing, "customer support," and constant rebranding whenever one variant gets shut down or exposed.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ps-spec">
+      <p class="ps-spec-title">Threat Intel — Quick Stats</p>
+      <div class="ps-spec-grid">
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Primary Distribution</p>
+          <p class="ps-spec-val">Telegram & Forums</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Pricing Model</p>
+          <p class="ps-spec-val">Monthly Subscription</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Common Use #1</p>
+          <p class="ps-spec-val">Phishing & BEC</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Common Use #2</p>
+          <p class="ps-spec-val">Malware Scripting</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Common Use #3</p>
+          <p class="ps-spec-val">Fake Page Generation</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Safety Filters</p>
+          <p class="ps-spec-val">None / Bypassed</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Anonymity Layer</p>
+          <p class="ps-spec-val">No-Log Policies</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Lifecycle</p>
+          <p class="ps-spec-val">Rebrand After Takedown</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Skill Barrier</p>
+          <p class="ps-spec-val">Low — Chat Interface</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Detection Difficulty</p>
+          <p class="ps-spec-val">High</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Best Defense</p>
+          <p class="ps-spec-val">User Awareness</p>
+        </div>
+        <div class="ps-spec-item">
+          <p class="ps-spec-key">Trend</p>
+          <p class="ps-spec-val">Rapidly Growing</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CONNECT / FOLLOW ═══ -->
+<section class="connect-section">
+  <div class="orb orb-tl"></div>
+  <div class="orb orb-br"></div>
+  <div class="connect-inner">
+    <p class="connect-label">Stay Connected</p>
+    <h2 class="connect-heading">Follow <span>Alee GFX</span></h2>
+    <p class="connect-sub">For more designs, breakdowns &amp; dark-side deep dives</p>
+    <div class="connect-buttons">
+      <a class="connect-btn" href="http://techdesinr.me/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Website
+      </a>
+      <a class="connect-btn" href="https://www.linkedin.com/in/mazhar-ali-9544233a2/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        LinkedIn
+      </a>
+      <a class="connect-btn" href="https://www.instagram.com/gfxa.lee/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.counter-dot');
+const progressBar = document.getElementById('progressBar');
+let currentSlide = 0;
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const idx = Array.from(slides).indexOf(entry.target);
+    if (entry.isIntersecting) {
+      currentSlide = idx;
+      dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+      const pct = (idx / (slides.length - 1)) * 100;
+      progressBar.style.width = pct + '%';
+      if (entry.target.classList.contains('slide-tool')) {
+        entry.target.classList.add('in-view');
+      }
+    }
+  });
+}, { threshold: 0.5 });
+
+slides.forEach(s => io.observe(s));
+
+dots.forEach(dot => {
+  dot.addEventListener('click', () => {
+    const idx = parseInt(dot.dataset.slide);
+    slides[idx].scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
